@@ -1,4 +1,5 @@
-### Common to all home-manager configs FIXME what context do we return to?
+### Common to all home-manager configs
+# outputs to nixosConfigurations.<hostname>.config.home-manager.users.<user>
 
 { pkgs, inputs, osConfig, ... }:
 {

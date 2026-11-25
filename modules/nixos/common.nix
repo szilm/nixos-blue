@@ -1,33 +1,54 @@
-### Common to all nixosConfigurations.<hostname>
+### Common to all nixos host configs
+# outputs nixosConfigurations.<hostName>(.config)
 
-{ pkgs, hostName, ... }:
+{ lib, pkgs, config, hostName, ... }:
 {
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  options.blue = {
+    # (our first :) config option, allowing steam and nvidia unfree package lists to merge
+    allow-unfree-packages = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      description = "Unfree packages allowed in this configuration";
+    };
+    # (our second :) config option, hidpi screen
+    hidpi = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Displays with high dpi need some tweaks, like a big pointer";
+    };
+  };
 
-  time.timeZone = "Canada/Pacific";
-  i18n.defaultLocale = "en_CA.UTF-8"; # TODO install CA locale
-  # console = {
-  #   font = "Lat2-Terminus16";
-  #   keyMap = "us";
-  #   useXkbConfig = true; # use xkb.options in tty.
-  # };
+  config = {
+    # create unfree package config from options
+    nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) config.blue.allow-unfree-packages;
 
-  # firmware updater
-  services.fwupd.enable = true;
+    nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  # emergency editor
-  environment.systemPackages = with pkgs; [
-    vim
-  ];
+    time.timeZone = "Canada/Pacific";
+    i18n.defaultLocale = "en_CA.UTF-8"; # TODO install CA locale
+    # console = {
+    #   font = "Lat2-Terminus16";
+    #   keyMap = "us";
+    #   useXkbConfig = true; # use xkb.options in tty.
+    # };
 
-  services.joycond.enable = true; # FIXME this doesn't seem to work (with bluetooth)
+    # firmware updater
+    services.fwupd.enable = true;
 
-  users.users.kitty = {
-    isNormalUser = true;
-    extraGroups = [ "networkmanager" "adbusers" "wheel" "audio" ];
-
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGFERq2UBqlVXV5MniABHPFzV3oEMb75g9z6UgDXnCjd kitty@deckard"
+    # emergency editor
+    environment.systemPackages = with pkgs; [
+      vim
     ];
+
+    services.joycond.enable = true; # FIXME this doesn't seem to work (with bluetooth)
+
+    users.users.kitty = {
+      isNormalUser = true;
+      extraGroups = [ "networkmanager" "adbusers" "wheel" "audio" ];
+
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGFERq2UBqlVXV5MniABHPFzV3oEMb75g9z6UgDXnCjd kitty@deckard"
+      ];
+    };
   };
 }

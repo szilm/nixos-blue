@@ -1,5 +1,13 @@
-{ pkgs, flake, config, lib, ... }:
+{ pkgs, flake, osConfig, lib, ... }:
 {
+  # big pointer on hidpi
+  home.pointerCursor = lib.mkIf osConfig.blue.hidpi {
+    enable = true;
+    package = pkgs.vanilla-dmz;
+    name = "Vanilla-DMZ";
+    size = 64;
+  };
+
   wayland.windowManager.sway = {
     enable = true;
     package = null; # sway installed by NixOS

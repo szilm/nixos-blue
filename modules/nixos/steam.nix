@@ -1,6 +1,6 @@
 { lib, ... }:
 {
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+  blue.allow-unfree-packages = [
     "steam"
     "steam-original"
     "steam-unwrapped"
