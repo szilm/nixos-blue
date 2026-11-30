@@ -10,11 +10,13 @@
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-color-emoji
+
+      monaspace
     ];
     fontconfig.defaultFonts = {
       serif = [ "Noto Serif" ];
       sansSerif = [ "Noto Sans" ];
-      monospace = [ "VictorMono NF Medium" ];
+      monospace = [ "Monaspace Argon NF Medium" ];
     };
   };
 }
