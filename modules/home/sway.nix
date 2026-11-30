@@ -8,6 +8,17 @@
     size = 64;
   };
 
+  # TODO: generalize this to gui in home modules
+  services.gammastep = {
+    enable = true;
+
+    # Coordinates based location
+    provider = "manual";
+
+    latitude = "48.43";
+    longitude = "-123.36";
+  };
+
   wayland.windowManager.sway = {
     enable = true;
     package = null; # sway installed by NixOS
