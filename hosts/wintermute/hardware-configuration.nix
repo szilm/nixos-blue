@@ -36,16 +36,14 @@
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-  # BROKEN: nvidia support
-  # looks like old card is unsupported. HP varient MX150 is not mentioned in nvidia support docs
   blue.allow-unfree-packages = [
     "nvidia-x11"
     "nvidia-settings"
-    "nvidia-x11-595.112.07"
+    "nvidia-kernel-modules"
   ];
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
-    open = true;
+    open = false; # old card unsupported with open drivers
     branch = "legacy_580";
     prime = {
       # > nix shell nixpkgs#pciutils -c lspci -D -d ::03xx
