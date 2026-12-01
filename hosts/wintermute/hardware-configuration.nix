@@ -36,21 +36,22 @@
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-  blue.allow-unfree-packages = [
-    "nvidia-x11"
-    "nvidia-settings"
-    "nvidia-kernel-modules"
-  ];
-  services.xserver.videoDrivers = [ "nvidia" ];
-  hardware.nvidia = {
-    open = false; # old card unsupported with open drivers
-    branch = "legacy_580";
-    prime = {
-      # > nix shell nixpkgs#pciutils -c lspci -D -d ::03xx
-      intelBusId = "PCI:0@0:2:0"; # 0000:00:02.0 VGA compatible controller: Intel Corporation Kaby Lake-R GT2 [UHD Graphics 620] (rev 07)
-      nvidiaBusId = "PCI:1@0:0:0"; # 0000:01:00.0 3D controller: NVIDIA Corporation GP108M [GeForce MX150] (rev a1)
-    };
-  };
+  # NOTE: nvidia drivers seem to cause crashes
+  # blue.allow-unfree-packages = [
+  #   "nvidia-x11"
+  #   "nvidia-settings"
+  #   "nvidia-kernel-modules"
+  # ];
+  # services.xserver.videoDrivers = [ "nvidia" ];
+  # hardware.nvidia = {
+  #   open = false; # old card unsupported with open drivers
+  #   branch = "legacy_580";
+  #   prime = {
+  #     # > nix shell nixpkgs#pciutils -c lspci -D -d ::03xx
+  #     intelBusId = "PCI:0@0:2:0"; # 0000:00:02.0 VGA compatible controller: Intel Corporation Kaby Lake-R GT2 [UHD Graphics 620] (rev 07)
+  #     nvidiaBusId = "PCI:1@0:0:0"; # 0000:01:00.0 3D controller: NVIDIA Corporation GP108M [GeForce MX150] (rev a1)
+  #   };
+  # };
 
   blue.hidpi = true;
 }
