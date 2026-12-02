@@ -1,5 +1,6 @@
-{ pkgs, flake, osConfig, lib, ... }:
-{
+{ pkgs, flake, osConfig, lib, ... }: let
+  inherit (lib) getExe getExe';
+in {
   # big pointer on hidpi
   home.pointerCursor = lib.mkIf osConfig.blue.hidpi {
     enable = true;
@@ -25,10 +26,26 @@
 
     config = let
       mod = "Mod4";
+
+      terminal = getExe pkgs.kitty;
+      menu = getExe pkgs.fuzzel;
+
+      brightnessctl = getExe pkgs.brightnessctl;
+      brightnessUp = "${brightnessctl} s 5%+";
+      brightnessDown = "${brightnessctl} s 5%-";
+      brightnessMin = "${brightnessctl} s 1%";
+
+      wpctl = getExe' pkgs.wireplumber "wpctl";
+      volumeUp =  "${wpctl} set-volume @DEFAULT_AUDIO_SINK@ 5%+ --limit 1.0";
+      volumeDown = "${wpctl} set-volume @DEFAULT_AUDIO_SINK@ 5%-";
+      audioMute = "${wpctl} set-mute @DEFAULT_AUDIO_SINK@ toggle";
+      audioMuteMic = "${wpctl} set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
+
+      shotman = getExe pkgs.shotman;
+      screenshot = "${shotman} --capture output";
+      screenshotRegion = "${shotman} --capture region";
     in {
-      modifier = mod;
-      terminal = "${pkgs.kitty}/bin/kitty"; # what do these defaults
-      menu = "${pkgs.fuzzel}/bin/fuzzel";   # do in sway ?
+      modifier = mod; # affects modifier in default keybinds
       bars = [
         {
           position = "top";
@@ -53,36 +70,55 @@
           bg = flake + /assets/wallpaper.jpg + " fill";
         };
       };
-      keybindings = lib.mkOptionDefault {
-        "Menu" = "exec fuzzel";
-        "${mod}+space" = "exec fuzzel";
+      keybindings = let
+        exec = v: "exec ${v};"; # NOTE: trailing semicolon is because nix quote escapes seem to break emacs evil prepositions
+      in lib.mkOptionDefault {
+        "${mod}+Return" = exec terminal; # NOTE: the default keybinds use Return capitalized...
 
-        "${mod}+Shift+e" = "exec fish -c 'fuzzel-ask-p \" really exit sway? \" \"  yes, exit sway  \" \"        no        \"' && swaymsg exit";
+        "Menu" = exec menu;
+        "${mod}+space" = exec menu; # NOTE: ... but space un-capitalized, causing bind redefinition warnings if we don't replace them
 
-        "${mod}+comma" = "layout tabbed";
-        "${mod}+period" = "layout splith";
-        "${mod}+slash" = "layout splitv";
+        "${mod}+Shift+e" = ''exec fish -c 'fuzzel-ask-p " really exit sway? " "  yes, exit sway  " "        no        "' && swaymsg exit'';
 
-        "${mod}+tab" = "workspace back_and_forth";
+        "${mod}+Comma" = "layout tabbed";
+        "${mod}+Period" = "layout splith";
+        "${mod}+Slash" = "layout splitv";
 
-        "XF86MonBrightnessUp" = "exec brightnessctl s 5%+";
-        "XF86MonBrightnessDown" = "exec brightnessctl s 5%-";
-        "${mod}+XF86MonBrightnessDown" = "exec brightnessctl s 1%"; # night mode
-        "XF86AudioRaiseVolume" = "exec 'wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ --limit 1.0'";
-        "XF86AudioLowerVolume" = "exec 'wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-'";
-        "XF86AudioMute" = "exec 'wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle'";
-        "XF86AudioMicMute" = "exec 'wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle'";
+        "${mod}+Tab" = "workspace back_and_forth";
 
-        "Print" = "exec shotman --capture output";
-        "shift+Print" = "exec shotman --capture region";
+        "XF86MonBrightnessUp" = exec brightnessUp;
+        "XF86MonBrightnessDown" = exec brightnessDown;
+        "${mod}+XF86MonBrightnessDown" = exec brightnessMin; # night mode
+
+        "XF86AudioRaiseVolume" = exec volumeUp;
+        "XF86AudioLowerVolume" = exec volumeDown;
+        "XF86AudioMute" = exec audioMute;
+        "XF86AudioMicMute" = exec audioMuteMic;
+
+        "Print" = exec screenshot;
+        "Shift+Print" = exec screenshotRegion;
       };
+
+      defaultWorkspace = "workspace number 1";
       workspaceAutoBackAndForth = true;
+      focus = {
+        followMouse = true;
+        mouseWarping = true;
+
+        wrapping = "yes";
+
+        # newWindow = "focus"; # NOTE: is this what we wanted once?
+      };
     };
+    extraConfig = let
+      swaybg = getExe pkgs.swaybg;
+    in ''
+      swaybg_command ${swaybg}
+    '';
   };
   services.swayidle = let
-    swaymsg = "${pkgs.sway}/bin/swaymsg";
-  in
-  {
+    swaymsg = getExe' pkgs.sway "swaymsg";
+  in {
     enable = true;
     timeouts = [
       { timeout = 300; command = "${swaymsg} 'output * dpms off'"; resumeCommand = "${swaymsg} 'output * dpms on'"; }
@@ -132,6 +168,7 @@
   };
 
   ## supporting fish funtions
+  # NOTE: how about our fuzzel exit prompt though? how to make that dependancy pure?
   programs.fish.functions = {
     fuzzel-ask-p = {
       argumentNames = "ask yes no";
@@ -153,6 +190,7 @@
   };
 
   ## software
+  # NOTE: this could probably leave sway and join gui
   programs = {
     kitty = {
       enable = true;
@@ -172,10 +210,4 @@
     };
     fuzzel.enable = true;
   };
-
-  home.packages = with pkgs; [
-    brightnessctl # media keys (brightness)
-    shotman # screenshots
-    swaybg # wallpaper
-  ];
 }
