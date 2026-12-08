@@ -597,6 +597,9 @@ configuration.
 Put your configuration code here, except for variables that should be set
 before packages are loaded."
   ;;; global stuff
+  (spacemacs/enable-background-transparency)
+  (add-to-list 'default-frame-alist '(alpha-background . 90)) ; 90 is dotspacemacs-background-transparency... how to refer to it here?
+
   (define-key global-map (kbd "M-SPC") nil) ;; stop this shadowing emacs-leader
   (spacemacs/set-leader-keys "hw" 'where-is)
   (spacemacs/set-leader-keys "hK" 'describe-key)
