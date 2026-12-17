@@ -43,7 +43,9 @@
     starship = {
       enable = true;
       # import TOML for preset and merge with settings
+      # TODO: migrate preset into nix
       settings = pkgs.lib.importTOML (flake + /assets/starship-preset-tokyo-night.toml) // {
+        # TODO: palette = 'kitty', palettes.kitty = {...} OR stylix?
         username = {
           style_user = "blue bold";
           style_root = "red bold";
@@ -54,8 +56,8 @@
         hostname = {
           ssh_only = false;
           ssh_symbol = "🌐 ";
-          format = "on [$hostname](bold red) ";
-          trim_at = ".local";
+          format = "[$hostname](blue) ";
+          trim_at = ".";
           disabled = false;
         };
       };

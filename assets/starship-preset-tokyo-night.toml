@@ -1,6 +1,8 @@
+# -*-coding: utf-8-*-
 format = """
-[░▒▓](#a3aed2)\
-[ 󱄅 ](bg:#a3aed2 fg:#090c0c)\
+[▓▒░](bg:#769ff0 fg:#000000)\
+[ ](bg:#a3aed2 fg:#090c0c)\
+$os\
 [](bg:#769ff0 fg:#a3aed2)\
 $directory\
 [](fg:#769ff0 bg:#394260)\
@@ -14,7 +16,16 @@ $php\
 [](fg:#212736 bg:#1d2230)\
 $time\
 [ ](fg:#1d2230)\
-\n$character"""
+\n$hostname$character"""
+
+[os]
+disabled = false
+style = "bg:#a3aed2 fg:#090c0c"
+
+[nix_shell]
+# doesn't work
+heuristic = true
+format = "$symbol "
 
 [directory]
 style = "fg:#e3e5e5 bg:#769ff0"
