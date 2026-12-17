@@ -208,6 +208,10 @@ in {
         "shift+page_down" = "scroll_page_down";
       };
     };
-    fuzzel.enable = true;
+
+    fuzzel = {
+      enable = true;
+      settings.main.dpi-aware = "no";
+    };
   };
 }
