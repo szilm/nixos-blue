@@ -41,7 +41,7 @@ in {
       audioMute = "${wpctl} set-mute @DEFAULT_AUDIO_SINK@ toggle";
       audioMuteMic = "${wpctl} set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
 
-      shotman = getExe pkgs.shotman;
+      shotman = getExe' pkgs.shotman "shotman"; # NOTE getExe' as shotman doesn't declare meta.mainProgram
       screenshot = "${shotman} --capture output";
       screenshotRegion = "${shotman} --capture region";
     in {
