@@ -9,6 +9,7 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     # maps folder structure to flake outputs automagically
+    systems.url = "github:nix-systems/default-linux"; # predefined list of systems to support
     blueprint.url = "github:numtide/blueprint";
     blueprint.inputs.nixpkgs.follows = "nixpkgs";
 
