@@ -47,6 +47,9 @@
       extraGroups = [ "networkmanager" "adbusers" "wheel" "audio" ];
 
       openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBHw5th4Vk0sC2mJyXX8OqxXIjdnczNqCpuqB8QPFEd kitty@wintermute"
+        "sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBE/gJepT9mvoavcLeovJJgTh+7fhblJ4lR9d7+tA5adDBvJyLyBV95dHIlBLpNcUuRHgm6jjQ4UyUXKm/aT95m4AAAAUc3NoOmVlcDAwLndpbnRlcm11dGU= eep00@wintermute"
+
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGFERq2UBqlVXV5MniABHPFzV3oEMb75g9z6UgDXnCjd kitty@deckard"
       ];
     };
