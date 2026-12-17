@@ -51,6 +51,7 @@
         "sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBE/gJepT9mvoavcLeovJJgTh+7fhblJ4lR9d7+tA5adDBvJyLyBV95dHIlBLpNcUuRHgm6jjQ4UyUXKm/aT95m4AAAAUc3NoOmVlcDAwLndpbnRlcm11dGU= eep00@wintermute"
 
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGFERq2UBqlVXV5MniABHPFzV3oEMb75g9z6UgDXnCjd kitty@deckard"
+        "sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBKBrhHBh+PgKhv45oXj11CUtF65joGywYSEZ8VNgH8C/u3fiFF4RJZ/PsdqLBXnWdeDhG824baNYF1HUjmYYegkAAAARc3NoOmVlcDAwLmRlY2thcmQ= eep00.deckard"
       ];
     };
   };
