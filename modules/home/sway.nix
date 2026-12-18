@@ -118,11 +118,16 @@ in {
   };
   services.swayidle = let
     swaymsg = getExe' pkgs.sway "swaymsg";
+    display = status: "${swaymsg} 'output * power ${status}'";
   in {
     enable = true;
     timeouts = [
-      { timeout = 300; command = "${swaymsg} 'output * dpms off'"; resumeCommand = "${swaymsg} 'output * dpms on'"; }
+      { timeout = 300; command = display "off"; resumeCommand = display "on"; }
     ];
+    events = {
+      before-sleep = display "off"; # NOTE: added to work around https://github.com/swaywm/swayidle/issues/198
+      after-resume = display "on";
+    };
   };
 
   programs.i3status-rust = {
