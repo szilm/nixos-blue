@@ -604,6 +604,13 @@ before packages are loaded."
   (spacemacs/set-leader-keys "hw" 'where-is)
   (spacemacs/set-leader-keys "hK" 'describe-key)
 
+  (defun safe-exit-emacs ()
+    "Close this frame or exit emacs"
+    (interactive)
+    (if (server-running-p) (delete-frame) (spacemacs/prompt-kill-emacs)))
+  (spacemacs/set-leader-keys "qq" 'safe-exit-emacs)
+  (spacemacs/set-leader-keys "QQ" 'spacemacs/prompt-kill-emacs)
+
   ;;; escape autocomplete
   (with-eval-after-load 'company (define-key company-active-map [escape] 'company-abort))
 
