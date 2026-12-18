@@ -485,7 +485,7 @@ It should only modify the values of Spacemacs settings."
 
    ;; If non-nil, advise quit functions to keep server open when quitting.
    ;; (default nil)
-   dotspacemacs-persistent-server nil
+   dotspacemacs-persistent-server t
 
    ;; List of search tool executable names. Spacemacs uses the first installed
    ;; tool of the list. Supported tools are `rg', `ag', `ack' and `grep'.
@@ -604,12 +604,7 @@ before packages are loaded."
   (spacemacs/set-leader-keys "hw" 'where-is)
   (spacemacs/set-leader-keys "hK" 'describe-key)
 
-  (defun safe-exit-emacs ()
-    "Close this frame or exit emacs"
-    (interactive)
-    (if (server-running-p) (delete-frame) (spacemacs/prompt-kill-emacs)))
-  (spacemacs/set-leader-keys "qq" 'safe-exit-emacs)
-  (spacemacs/set-leader-keys "QQ" 'spacemacs/prompt-kill-emacs)
+  (spacemacs/set-leader-keys "qq" 'save-buffers-kill-emacs)
 
   ;;; escape autocomplete
   (with-eval-after-load 'company (define-key company-active-map [escape] 'company-abort))
